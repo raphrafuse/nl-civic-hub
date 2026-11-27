@@ -149,11 +149,11 @@
         <!-- Desktop Hub Switcher + Controls -->
         <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
           <div class="hidden lg:flex items-center gap-1.5 mr-2" role="tablist" aria-label="Primary Hub Tabs">
-            <button type="button" data-hub-tab="col" class="hub-tab-btn active px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition">
-              1. Cost of Living (NL)
+            <button type="button" data-hub-tab="churchill" class="hub-tab-btn active px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition">
+              1. Churchill River MOU
             </button>
-            <button type="button" data-hub-tab="churchill" class="hub-tab-btn px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition">
-              2. Churchill River MOU
+            <button type="button" data-hub-tab="col" class="hub-tab-btn px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition">
+              2. Cost of Living (NL)
             </button>
             <button type="button" data-hub-tab="install" class="hub-tab-btn px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold transition">
               3. Install to Phone
@@ -200,7 +200,7 @@
       </div>
 
       <!-- Cost of Living Filters (shown when Tab 1 active in Advanced mode) -->
-      <div id="col-sticky-controls" class="advanced-only space-y-2 pt-2 border-t border-[var(--card-border)]">
+      <div id="col-sticky-controls" class="advanced-only hidden space-y-2 pt-2 border-t border-[var(--card-border)]">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full lg:w-auto">
             <div class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)]">
@@ -291,7 +291,7 @@
   <!-- ======================================================================= -->
   <!-- TAB 1: COST OF LIVING DASHBOARD (ALL 10 CHAPTERS PRESERVED)             -->
   <!-- ======================================================================= -->
-  <div id="panel-col" class="hub-panel max-w-7xl mx-auto px-3 sm:px-4 py-6">
+  <div id="panel-col" class="hub-panel hidden max-w-7xl mx-auto px-3 sm:px-4 py-6">
     <!-- QUICK MODE: Cost of Living Plain-Language Summary -->
     <div id="quick-col-view" class="quick-only acro-skip max-w-4xl mx-auto space-y-6">
       <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5">
@@ -682,7 +682,7 @@
   <!-- ======================================================================= -->
   <!-- TAB 2: CHURCHILL RIVER MOU / 2026 DCIA & LEGAL ACTION HUB               -->
   <!-- ======================================================================= -->
-  <div id="panel-churchill" class="hub-panel hidden max-w-7xl mx-auto px-3 sm:px-4 py-6">
+  <div id="panel-churchill" class="hub-panel max-w-7xl mx-auto px-3 sm:px-4 py-6">
     <!-- QUICK MODE: Churchill Falls Plain-Language Summary -->
     <div id="quick-churchill-view" class="quick-only acro-skip max-w-4xl mx-auto space-y-6">
       <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
@@ -1272,11 +1272,11 @@
 
   <!-- Mobile Bottom Tab Bar (<1024px) -->
   <nav aria-label="Mobile Hub Navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[var(--card)] border-t border-[var(--border)] px-2 py-1.5 flex justify-around text-xs" style="padding-bottom: calc(0.35rem + env(safe-area-inset-bottom));">
-    <button type="button" data-hub-tab="col" class="mobile-nav-btn active flex flex-col items-center px-2 py-1 rounded">
-      <span>📊</span><span>Cost of Living</span>
-    </button>
-    <button type="button" data-hub-tab="churchill" class="mobile-nav-btn flex flex-col items-center px-2 py-1 rounded text-[var(--muted-foreground)]">
+    <button type="button" data-hub-tab="churchill" class="mobile-nav-btn active flex flex-col items-center px-2 py-1 rounded">
       <span>⚡</span><span>Churchill MOU</span>
+    </button>
+    <button type="button" data-hub-tab="col" class="mobile-nav-btn flex flex-col items-center px-2 py-1 rounded text-[var(--muted-foreground)]">
+      <span>📊</span><span>Cost of Living</span>
     </button>
     <button type="button" data-hub-tab="install" class="mobile-nav-btn flex flex-col items-center px-2 py-1 rounded text-[var(--muted-foreground)]">
       <span>📲</span><span>Install</span>
@@ -2720,7 +2720,7 @@ ${sender}`;
     // 5. CHURCHILL RIVER MOU, LAW-AI & GCP COST CONTROLLER
     // =========================================================================
     const hubState = {
-      activeTab: "col",
+      activeTab: "churchill",
       lawAiMode: "strict",
       actorFilter: "all",
       objective: "comprehensive",

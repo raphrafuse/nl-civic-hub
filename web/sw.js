@@ -1,4 +1,4 @@
-const CACHE_NAME = "nl-civic-hub-v6";
+const CACHE_NAME = "nl-civic-hub-v7";
 const APP_SHELL = [
   "./",
   "./manifest.webmanifest",
