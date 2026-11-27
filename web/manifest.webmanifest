@@ -1,0 +1,26 @@
+{
+  "name": "NL Civic Hub — Cost of Living & Churchill MOU",
+  "short_name": "NL Civic Hub",
+  "description": "Newfoundland & Labrador Cost of Living Explorer, Churchill River MOU/DCIA Research & Law-AI Legal Action Hub",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "categories": ["government", "finance", "news"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
