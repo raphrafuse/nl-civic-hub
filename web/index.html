@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -119,10 +119,13 @@
       text-decoration: underline dotted;
     }
     .acro-sup:hover { opacity: 0.8; }
+    body[data-view-mode="quick"] .advanced-only { display: none !important; }
+    body[data-view-mode="advanced"] .quick-only { display: none !important; }
+    body[data-view-mode="quick"] .acro-sup { display: none !important; }
     canvas { display: block; width: 100%; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+<body data-view-mode="quick" class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
 
   <!-- Top Global Hub Bar + Sticky Controls -->
   <header class="sticky top-0 z-40 bg-[var(--card)] border-b border-[var(--border)] shadow-sm">
@@ -134,7 +137,8 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">homeefficiencies.ca</span>
-              <span class="text-xs text-[var(--muted-foreground)] font-mono">NL Cost of Living • Churchill River Power Deal • Governance Reference</span>
+              <span class="quick-only text-xs text-[var(--muted-foreground)] font-mono">NL Cost of Living &amp; Churchill Falls</span>
+              <span class="advanced-only text-xs text-[var(--muted-foreground)] font-mono">NL Cost of Living • Churchill River Power Deal • Governance Reference</span>
             </div>
             <h1 class="text-base sm:text-xl font-bold tracking-tight text-[var(--foreground)] leading-tight">
               Newfoundland &amp; Labrador Civic Affordability &amp; Churchill River Action Hub
@@ -159,7 +163,7 @@
             </button>
           </div>
 
-          <button id="btn-open-glossary" type="button" class="px-2.5 py-1 rounded border border-[var(--primary)] text-[var(--primary)] bg-[var(--content)] font-semibold hover:opacity-90 transition" title="Open Acronym Glossary &amp; Plain-Language Thesaurus">
+          <button id="btn-open-glossary" type="button" class="advanced-only px-2.5 py-1 rounded border border-[var(--primary)] text-[var(--primary)] bg-[var(--content)] font-semibold hover:opacity-90 transition" title="Open Acronym Glossary &amp; Plain-Language Thesaurus">
             📖 Glossary &amp; Acronyms
           </button>
 
@@ -169,14 +173,18 @@
             <button type="button" data-fontpx="17.5" class="font-btn tab-pill active px-2 py-1 font-semibold">A+</button>
             <button type="button" data-fontpx="20" class="font-btn px-2 py-1 hover:bg-[var(--card)] font-bold">A++</button>
           </div>
+          <div id="view-mode-switch" class="flex items-center rounded border border-[var(--border)] bg-[var(--content)] overflow-hidden" role="group" aria-label="View Mode">
+            <button type="button" id="btn-mode-quick" data-view-mode="quick" class="mode-btn tab-pill active px-2.5 py-1 font-semibold">Quick</button>
+            <button type="button" id="btn-mode-advanced" data-view-mode="advanced" class="mode-btn px-2.5 py-1 hover:bg-[var(--card)] font-medium">Advanced</button>
+          </div>
           <button id="btn-theme-toggle" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition">
-            Theme: Auto
+            ☀ Light
           </button>
         </div>
       </div>
 
       <!-- Live Market Index Strip (Hydrates Dynamic Sliders & FX Rate) -->
-      <div id="live-market-strip" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+      <div id="live-market-strip" class="advanced-only flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <span id="live-market-badge" class="px-2 py-0.5 rounded font-mono font-bold bg-[var(--content)] border border-[var(--border)]">⏳ Loading Live Market Feeds...</span>
           <span id="live-market-tickers" class="font-mono text-[var(--muted-foreground)]">BoC Valet • NYISO/IESO Power • NL PUB Gas</span>
@@ -191,8 +199,8 @@
         </div>
       </div>
 
-      <!-- Cost of Living Filters (shown when Tab 1 active) -->
-      <div id="col-sticky-controls" class="space-y-2 pt-2 border-t border-[var(--card-border)]">
+      <!-- Cost of Living Filters (shown when Tab 1 active in Advanced mode) -->
+      <div id="col-sticky-controls" class="advanced-only space-y-2 pt-2 border-t border-[var(--card-border)]">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full lg:w-auto">
             <div class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)]">
@@ -283,7 +291,96 @@
   <!-- ======================================================================= -->
   <!-- TAB 1: COST OF LIVING DASHBOARD (ALL 10 CHAPTERS PRESERVED)             -->
   <!-- ======================================================================= -->
-  <div id="panel-col" class="hub-panel max-w-7xl mx-auto px-3 sm:px-4 py-6 flex flex-col lg:flex-row gap-6">
+  <div id="panel-col" class="hub-panel max-w-7xl mx-auto px-3 sm:px-4 py-6">
+    <!-- QUICK MODE: Cost of Living Plain-Language Summary -->
+    <div id="quick-col-view" class="quick-only acro-skip max-w-4xl mx-auto space-y-6">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-1.5 max-w-xl">
+            <h2 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+              What Living in Newfoundland &amp; Labrador Actually Costs
+            </h2>
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+              Official poverty numbers miss major everyday bills in NL. Pick a household below to see the real monthly cost.
+            </p>
+          </div>
+          <label class="flex flex-col gap-1 text-sm w-full sm:w-72">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Household Type</span>
+            <select id="quick-persona" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium">
+              <option value="retiree_owner" selected>Retiree Single (Homeowner + Car)</option>
+              <option value="retiree_renter">Retiree Single (Renter + Car)</option>
+              <option value="retiree_transit">Retiree Single (Renter + Transit)</option>
+              <option value="single_adult">Single Working Adult (Renter + Car)</option>
+              <option value="single_parent">Single Parent (1 Child, Renter + Car)</option>
+              <option value="dual_income">Dual Income Couple (Renter + Car)</option>
+              <option value="family4_mortgage">Family of 4 (2 Kids, Mortgaged + Car)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--primary)]">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Real Monthly Cost</div>
+            <div id="quick-col-monthly" class="text-2xl sm:text-3xl font-mono font-bold text-[var(--foreground)] mt-1 tabular-nums">$3,240/mo</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Needs <span id="quick-col-gross" class="font-mono font-semibold text-[var(--primary)]"></span> pre-tax/yr</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Official Poverty Line</div>
+            <div id="quick-col-mbm" class="text-2xl sm:text-3xl font-mono font-bold text-[var(--warning)] mt-1 tabular-nums">$1,932/mo</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">What government counts as basic needs</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Uncounted Gap</div>
+            <div id="quick-col-gap" class="text-2xl sm:text-3xl font-mono font-bold text-[var(--error)] mt-1 tabular-nums">+$1,308/mo</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1"><span id="quick-col-below" class="font-mono font-bold text-[var(--error)]">57.0%</span> of NL adults earn below real living costs</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
+          <div class="font-semibold text-sm sm:text-base text-[var(--foreground)]">Where the Money Goes (Monthly)</div>
+          <div id="quick-col-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm"></div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold text-base text-[var(--foreground)]">🛒 Groceries</div>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Everyday shelf prices jumped ~30% in 2026. A single senior spends ~$495/mo vs. the $315/mo government assumes. Shopping weekly flyers + Costco + local farms can save a family of 4 up to ~$380/mo.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold text-base text-[var(--foreground)]">🏠 Housing, Heat &amp; Insurance</div>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Even with lower home prices than Toronto, mortgage renewals (~5.5%), winter heating ($395–$445/mo), and home/auto insurance (+48%–72% since 2018) squeeze monthly budgets.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold text-base text-[var(--foreground)]">⛽ Gas &amp; Island Shipping</div>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Because NL is an island, high fuel and freight prices stick around roughly 3× longer than on the mainland (~22 months vs. 7 months).
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold text-base text-[var(--foreground)]">👴 Retirees on Fixed Pensions</div>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Pensions planned around 2% yearly inflation face ~6%+ real increases on essentials, creating an annual shortfall even for paid-off homeowners.
+          </p>
+        </div>
+      </section>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <button type="button" data-switch-mode="advanced" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition">
+          Switch to Advanced View (Charts &amp; Sliders)
+        </button>
+        <button type="button" data-hub-tab="governance" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition">
+          See Data Sources &amp; References &rarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- ADVANCED MODE: Full 7-Chapter Interactive Dashboard -->
+    <div id="adv-col-view" class="advanced-only flex flex-col lg:flex-row gap-6">
     <aside class="lg:w-64 shrink-0">
       <nav aria-label="Chapter Navigation" class="lg:sticky lg:top-52 bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-1.5">
         <div class="text-sm font-semibold uppercase tracking-wider text-[var(--muted-foreground)] pb-1.5 border-b border-[var(--card-border)]">
@@ -296,12 +393,12 @@
         <a href="#ch5" data-chapter="ch5" class="nav-pill block px-2.5 py-2 rounded border border-transparent text-sm font-medium hover:border-[var(--border)] transition">5. Housing, Mortgages &amp; Ins.</a>
         <a href="#ch6" data-chapter="ch6" class="nav-pill block px-2.5 py-2 rounded border border-transparent text-sm font-medium hover:border-[var(--border)] transition">6. Retiree Inflation Trap</a>
         <a href="#ch7" data-chapter="ch7" class="nav-pill block px-2.5 py-2 rounded border border-transparent text-sm font-medium hover:border-[var(--border)] transition">7. Policy Reform Simulator</a>
-        <a href="#ch8" data-chapter="ch8" class="nav-pill block px-2.5 py-2 rounded border border-transparent text-sm font-medium hover:border-[var(--border)] transition">8. Certified Public Data</a>
-        <a href="#ch9" data-chapter="ch9" class="nav-pill block px-2.5 py-2 rounded border border-transparent text-sm font-medium hover:border-[var(--border)] transition">9. Effective Census Blueprint</a>
-        <a href="#ch10" data-chapter="ch10" class="nav-pill block px-2.5 py-2 rounded border border-transparent text-sm font-medium hover:border-[var(--border)] transition">10. Gov Contacts &amp; Email</a>
-        <div class="pt-2 border-t border-[var(--card-border)]">
+        <div class="pt-2 space-y-1.5 border-t border-[var(--card-border)]">
           <button type="button" data-hub-tab="churchill" class="w-full text-left px-2.5 py-2 rounded bg-[var(--content)] border border-[var(--primary)] text-[var(--primary)] text-xs font-bold hover:opacity-90 transition">
             ⚡ Open Churchill River MOU Hub &rarr;
+          </button>
+          <button type="button" data-hub-tab="governance" class="w-full text-left px-2.5 py-2 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs font-semibold hover:border-[var(--primary)] transition">
+            📊 Data Sources, Census &amp; Contacts &rarr;
           </button>
         </div>
       </nav>
@@ -578,129 +675,79 @@
         </div>
       </section>
 
-      <!-- CHAPTER 8 -->
-      <section id="ch8" class="chapter-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <span class="text-sm font-mono uppercase tracking-wider text-[var(--primary)]">Chapter 08 • Publicly Available Certified &amp; ALCOA+ Sources</span>
-            <h2 class="text-xl sm:text-2xl font-bold mt-1">Every Public StatsCan, CMHC, Bank of Canada, NL &amp; Local Retail Source—And Its Blind Spots</h2>
-          </div>
-          <span class="px-3 py-1.5 rounded text-sm font-mono bg-[var(--content)] border border-[var(--border)]">11 Public Feeds Audited</span>
-        </div>
-        <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
-          Every number in this presentation is derived exclusively from publicly accessible federal, provincial, and local retail/farm sources. Alongside official Statistics Canada, CMHC, Bank of Canada, and NL Public Utilities Board tables, our food escalation audit draws from personal ALCOA+-governed collection of public local grocery flyers and public local farm/distributor websites (including <em>The Organic Farm</em>). Filter by domain to inspect what each public source publishes, its lag, and its analytical blind spots.
-        </p>
-        <div class="flex flex-wrap gap-2 text-sm" id="ch8-domain-filters"></div>
-        <div id="ch8-sources-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm"></div>
-      </section>
-
-      <!-- CHAPTER 9 -->
-      <section id="ch9" class="chapter-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <span class="text-sm font-mono uppercase tracking-wider text-[var(--primary)]">Chapter 09 • Effective Census &amp; Micro-Data Specification</span>
-            <h2 class="text-xl sm:text-2xl font-bold mt-1">Guided Blueprint: What Data Must Be Collected to Build an Effective Cost-of-Living Census</h2>
-          </div>
-          <span class="px-3 py-1.5 rounded text-sm font-mono bg-[var(--content)] border border-[var(--border)]">6 Mandatory Collection Protocols</span>
-        </div>
-        <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
-          Five-year Census snapshots and aggregate provincial CPI averages cannot detect real-time affordability failure. Using an empirical <strong>Bayesian Sufficiency Model</strong> (<code>Score = 0.55×Granularity + 0.45×Freshness − VariancePenalty</code>), rural and small-town NL score below the 0.70 threshold—triggering Value-of-Information (VoI) field audits across the six concrete public collection modules below.
-        </p>
-
-        <div id="ch9-blueprint-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm"></div>
-
-        <!-- Interactive Census Sufficiency & VoI Calculator -->
-        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-4 space-y-3 text-sm">
-          <div class="font-semibold text-base text-[var(--foreground)]">Interactive Census Sufficiency &amp; Value-of-Information (VoI) Trigger Auditor</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <label class="flex flex-col gap-1">
-              <span class="text-[var(--muted-foreground)]">NL Community Size (Pop.)</span>
-              <input id="voi-pop" type="range" min="2000" max="150000" step="1000" value="18000" class="accent-[var(--primary)]" />
-              <span id="voi-pop-lbl" class="font-mono font-semibold">18,000 residents</span>
-            </label>
-            <label class="flex flex-col gap-1">
-              <span class="text-[var(--muted-foreground)]">Granularity (0.40 Fallback - 0.95 Direct)</span>
-              <input id="voi-gran" type="range" min="0.40" max="0.95" step="0.05" value="0.40" class="accent-[var(--primary)]" />
-              <span id="voi-gran-lbl" class="font-mono font-semibold">0.40 (Provincial Fallback)</span>
-            </label>
-            <label class="flex flex-col gap-1">
-              <span class="text-[var(--muted-foreground)]">Freshness (0.45 Lagged - 0.95 Weekly)</span>
-              <input id="voi-fresh" type="range" min="0.45" max="0.95" step="0.05" value="0.65" class="accent-[var(--primary)]" />
-              <span id="voi-fresh-lbl" class="font-mono font-semibold">0.65 (16-mo CIS/MBM lag)</span>
-            </label>
-          </div>
-          <div id="voi-output" class="p-3.5 rounded bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3"></div>
-        </div>
-      </section>
-
-      <!-- CHAPTER 10 -->
-      <section id="ch10" class="chapter-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <span class="text-sm font-mono uppercase tracking-wider text-[var(--primary)]">Chapter 10 • Provincial Governance &amp; Direct Outreach</span>
-            <h2 class="text-xl sm:text-2xl font-bold mt-1">Start an Email Conversation with NL &amp; Federal Data Governance Offices</h2>
-          </div>
-          <span class="px-3 py-1.5 rounded text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Live Dynamic Email Composer</span>
-        </div>
-        <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
-          Select the Newfoundland &amp; Labrador or Statistics Canada office responsible for publishing poverty, wage, fuel, insurance, agricultural, or seniors' affordability statistics below. The composer automatically injects the exact figures from your active filter selections alongside our ALCOA+-governed local flyer, farm-gate, and public government data synthesis so you can ask how they currently publish and validate their numbers.
-        </p>
-
-        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
-          <div class="lg:col-span-2 space-y-2.5 text-sm" id="ch10-contacts-list"></div>
-
-          <div class="lg:col-span-3 bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-4 space-y-3 text-sm">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <label class="flex flex-col gap-1">
-                <span class="text-[var(--muted-foreground)] font-medium">Inquiry Focus</span>
-                <select id="email-focus" class="px-2.5 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
-                  <option value="comprehensive">Comprehensive Governance &amp; Data Audit</option>
-                  <option value="grocery_fuel">Grocery Escalation &amp; Fuel Persistence</option>
-                  <option value="retiree_poverty">Retiree Inflation &amp; MBM Poverty Distortion</option>
-                  <option value="wages_census">Industry Wage Skew &amp; Effective Census</option>
-                </select>
-              </label>
-              <label class="flex flex-col gap-1">
-                <span class="text-[var(--muted-foreground)] font-medium">Your Name / Signature</span>
-                <input id="email-sender" type="text" value="NL Resident &amp; Civic Data Researcher" class="px-2.5 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
-              </label>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="text-[var(--muted-foreground)] font-medium">Recipient &amp; Subject</div>
-              <div id="email-to-line" class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono"></div>
-              <div id="email-subject-line" class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)] font-semibold"></div>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="text-[var(--muted-foreground)] font-medium">Editable Message Draft</div>
-              <textarea id="email-body" rows="13" class="w-full p-3 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-sm leading-relaxed"></textarea>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button id="btn-copy-email" class="px-3.5 py-2 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">
-                Copy Email Body
-              </button>
-              <button id="btn-copy-subject" class="px-3.5 py-2 rounded border border-[var(--border)] bg-[var(--card)] font-medium hover:border-[var(--primary)]">
-                Copy Subject
-              </button>
-              <a id="btn-mailto" href="#" class="px-3.5 py-2 rounded border border-[var(--primary)] text-[var(--primary)] font-semibold hover:bg-[var(--card)]">
-                Open in Mail App (mailto:)
-              </a>
-              <span id="copy-status" class="text-[var(--success)] font-medium"></span>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </main>
+    </div>
   </div>
 
   <!-- ======================================================================= -->
   <!-- TAB 2: CHURCHILL RIVER MOU / 2026 DCIA & LEGAL ACTION HUB               -->
   <!-- ======================================================================= -->
-  <div id="panel-churchill" class="hub-panel hidden max-w-7xl mx-auto px-3 sm:px-4 py-6 space-y-6">
+  <div id="panel-churchill" class="hub-panel hidden max-w-7xl mx-auto px-3 sm:px-4 py-6">
+    <!-- QUICK MODE: Churchill Falls Plain-Language Summary -->
+    <div id="quick-churchill-view" class="quick-only acro-skip max-w-4xl mx-auto space-y-6">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
+        <div class="space-y-1.5">
+          <span class="px-2.5 py-0.5 text-xs font-bold uppercase rounded bg-[var(--error)] text-white">Time-Sensitive Decision</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+            Churchill Falls Power Deal — The Short Version
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+            NL and Québec are finalizing a 51-year power agreement (to 2077) combining Churchill Falls and Gull Island. Once signed, courts will not reopen or change it.
+          </p>
+        </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">51-Year Lock-In</div>
+            <div class="text-2xl font-mono font-bold text-[var(--error)] mt-1">Until 2077</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Bundles Churchill Falls &amp; Gull Island</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">No Public Vote</div>
+            <div class="text-2xl font-mono font-bold text-[var(--warning)] mt-1">21–17 House Vote</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Approved Sept 2026 without a referendum</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--primary)]">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">What's at Stake</div>
+            <div id="quick-mou-dividend" class="text-2xl font-mono font-bold text-[var(--primary)] mt-1">~$135+/mo</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Estimated value per NL household (fixed vs. market pricing)</div>
+          </div>
+        </div>
+
+        <ul class="space-y-2 text-sm text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-4 list-disc list-inside leading-relaxed">
+          <li><strong class="text-[var(--foreground)]">Cannot be undone after signing:</strong> In 2018, the Supreme Court of Canada ruled that NL must live with signed long-term power contracts even if market prices skyrocket later.</li>
+          <li><strong class="text-[var(--foreground)]">Why people are pushing back:</strong> Critics want Gull Island kept separate, independent public review, and fair market-indexed rates instead of a 51-year fixed deal.</li>
+          <li><strong class="text-[var(--foreground)]">What you can do right now:</strong> Send a message to the Premier and your local MHA, or sign the public referendum petition before final contracts are signed.</li>
+        </ul>
+      </section>
+
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
+        <div class="font-bold text-base sm:text-lg text-[var(--foreground)]">Take Action in 2 Minutes</div>
+        <div class="flex flex-wrap items-center gap-2.5 text-sm">
+          <a href="https://forallofus.ca/" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">
+            Open forallofus.ca (Write MHA &amp; Petition) ↗
+          </a>
+          <a href="https://referendumnl.ca/" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold text-[var(--foreground)] hover:border-[var(--primary)]">
+            ReferendumNL ↗
+          </a>
+          <button id="btn-quick-mou-email" type="button" class="px-4 py-2 rounded-lg border border-[var(--primary)] text-[var(--primary)] bg-[var(--content)] font-semibold hover:opacity-90">
+            Open Pre-Written Email to Premier &amp; MHA
+          </button>
+        </div>
+      </section>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <button type="button" data-switch-mode="advanced" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition">
+          Switch to Advanced View (Simulator, Timeline &amp; Legal Tools)
+        </button>
+        <button type="button" data-hub-tab="governance" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition">
+          See Legal &amp; Data Sources &rarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- ADVANCED MODE: Full Churchill River Dashboard -->
+    <div id="adv-churchill-view" class="advanced-only space-y-6">
     <!-- Hero & KPI Banner -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
@@ -932,6 +979,7 @@
         </div>
       </div>
     </section>
+    </div>
   </div>
 
   <!-- ======================================================================= -->
@@ -987,7 +1035,14 @@
   <!-- TAB 4: GOVERNANCE & POLICY IMPLEMENTATION MECHANISMS (LAW-AI)           -->
   <!-- ======================================================================= -->
   <div id="panel-governance" class="hub-panel hidden max-w-7xl mx-auto px-3 sm:px-4 py-6 space-y-6">
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
+    <div class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm">
+      <span class="font-semibold text-[var(--muted-foreground)] mr-1">Jump to Reference:</span>
+      <a href="#gov-legal-section" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] font-medium">⚖️ Legal Mechanisms</a>
+      <a href="#gov-data-reference" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] font-medium">📊 Public Data Sources (11 Feeds)</a>
+      <a href="#ch9" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] font-medium">🧭 Census Methodology</a>
+      <a href="#ch10" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] font-medium">✉️ Gov Agency Contacts &amp; Email</a>
+    </div>
+    <section id="gov-legal-section" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="max-w-3xl space-y-1.5">
           <div class="flex flex-wrap items-center gap-2">
@@ -1087,6 +1142,132 @@
         <span id="gov-copy-status" class="text-[var(--success)] font-medium text-xs"></span>
       </div>
     </section>
+
+    <!-- Data Sources, Census Methodology & Agency Contacts Reference -->
+    <div id="gov-data-reference" class="space-y-6 pt-4 border-t-2 border-[var(--border)]">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-1.5">
+        <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Public Sourcing &amp; Methodology Reference</span>
+        <h3 class="text-lg sm:text-xl font-bold text-[var(--foreground)]">Data Sources, Census Methodology &amp; Public Agency Contacts</h3>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          Full sourcing, collection protocols, and direct government contact/email tools backing the Cost of Living and Churchill River summaries.
+        </p>
+      </div>
+    <!-- MOVED FROM TAB 1: CHAPTER 8 -->
+      <section id="ch8" class="chapter-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="text-sm font-mono uppercase tracking-wider text-[var(--primary)]">Chapter 08 • Publicly Available Certified &amp; ALCOA+ Sources</span>
+            <h2 class="text-xl sm:text-2xl font-bold mt-1">Every Public StatsCan, CMHC, Bank of Canada, NL &amp; Local Retail Source—And Its Blind Spots</h2>
+          </div>
+          <span class="px-3 py-1.5 rounded text-sm font-mono bg-[var(--content)] border border-[var(--border)]">11 Public Feeds Audited</span>
+        </div>
+        <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
+          Every number in this presentation is derived exclusively from publicly accessible federal, provincial, and local retail/farm sources. Alongside official Statistics Canada, CMHC, Bank of Canada, and NL Public Utilities Board tables, our food escalation audit draws from personal ALCOA+-governed collection of public local grocery flyers and public local farm/distributor websites (including <em>The Organic Farm</em>). Filter by domain to inspect what each public source publishes, its lag, and its analytical blind spots.
+        </p>
+        <div class="flex flex-wrap gap-2 text-sm" id="ch8-domain-filters"></div>
+        <div id="ch8-sources-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm"></div>
+      </section>
+
+    <!-- MOVED FROM TAB 1: CHAPTER 9 -->
+      <section id="ch9" class="chapter-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="text-sm font-mono uppercase tracking-wider text-[var(--primary)]">Chapter 09 • Effective Census &amp; Micro-Data Specification</span>
+            <h2 class="text-xl sm:text-2xl font-bold mt-1">Guided Blueprint: What Data Must Be Collected to Build an Effective Cost-of-Living Census</h2>
+          </div>
+          <span class="px-3 py-1.5 rounded text-sm font-mono bg-[var(--content)] border border-[var(--border)]">6 Mandatory Collection Protocols</span>
+        </div>
+        <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
+          Five-year Census snapshots and aggregate provincial CPI averages cannot detect real-time affordability failure. Using an empirical <strong>Bayesian Sufficiency Model</strong> (<code>Score = 0.55×Granularity + 0.45×Freshness − VariancePenalty</code>), rural and small-town NL score below the 0.70 threshold—triggering Value-of-Information (VoI) field audits across the six concrete public collection modules below.
+        </p>
+
+        <div id="ch9-blueprint-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm"></div>
+
+        <!-- Interactive Census Sufficiency & VoI Calculator -->
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-4 space-y-3 text-sm">
+          <div class="font-semibold text-base text-[var(--foreground)]">Interactive Census Sufficiency &amp; Value-of-Information (VoI) Trigger Auditor</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="text-[var(--muted-foreground)]">NL Community Size (Pop.)</span>
+              <input id="voi-pop" type="range" min="2000" max="150000" step="1000" value="18000" class="accent-[var(--primary)]" />
+              <span id="voi-pop-lbl" class="font-mono font-semibold">18,000 residents</span>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[var(--muted-foreground)]">Granularity (0.40 Fallback - 0.95 Direct)</span>
+              <input id="voi-gran" type="range" min="0.40" max="0.95" step="0.05" value="0.40" class="accent-[var(--primary)]" />
+              <span id="voi-gran-lbl" class="font-mono font-semibold">0.40 (Provincial Fallback)</span>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[var(--muted-foreground)]">Freshness (0.45 Lagged - 0.95 Weekly)</span>
+              <input id="voi-fresh" type="range" min="0.45" max="0.95" step="0.05" value="0.65" class="accent-[var(--primary)]" />
+              <span id="voi-fresh-lbl" class="font-mono font-semibold">0.65 (16-mo CIS/MBM lag)</span>
+            </label>
+          </div>
+          <div id="voi-output" class="p-3.5 rounded bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3"></div>
+        </div>
+      </section>
+
+    <!-- MOVED FROM TAB 1: CHAPTER 10 -->
+      <section id="ch10" class="chapter-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="text-sm font-mono uppercase tracking-wider text-[var(--primary)]">Chapter 10 • Provincial Governance &amp; Direct Outreach</span>
+            <h2 class="text-xl sm:text-2xl font-bold mt-1">Start an Email Conversation with NL &amp; Federal Data Governance Offices</h2>
+          </div>
+          <span class="px-3 py-1.5 rounded text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Live Dynamic Email Composer</span>
+        </div>
+        <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
+          Select the Newfoundland &amp; Labrador or Statistics Canada office responsible for publishing poverty, wage, fuel, insurance, agricultural, or seniors' affordability statistics below. The composer automatically injects the exact figures from your active filter selections alongside our ALCOA+-governed local flyer, farm-gate, and public government data synthesis so you can ask how they currently publish and validate their numbers.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+          <div class="lg:col-span-2 space-y-2.5 text-sm" id="ch10-contacts-list"></div>
+
+          <div class="lg:col-span-3 bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-4 space-y-3 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex flex-col gap-1">
+                <span class="text-[var(--muted-foreground)] font-medium">Inquiry Focus</span>
+                <select id="email-focus" class="px-2.5 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                  <option value="comprehensive">Comprehensive Governance &amp; Data Audit</option>
+                  <option value="grocery_fuel">Grocery Escalation &amp; Fuel Persistence</option>
+                  <option value="retiree_poverty">Retiree Inflation &amp; MBM Poverty Distortion</option>
+                  <option value="wages_census">Industry Wage Skew &amp; Effective Census</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-[var(--muted-foreground)] font-medium">Your Name / Signature</span>
+                <input id="email-sender" type="text" value="NL Resident &amp; Civic Data Researcher" class="px-2.5 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+              </label>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[var(--muted-foreground)] font-medium">Recipient &amp; Subject</div>
+              <div id="email-to-line" class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono"></div>
+              <div id="email-subject-line" class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)] font-semibold"></div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[var(--muted-foreground)] font-medium">Editable Message Draft</div>
+              <textarea id="email-body" rows="13" class="w-full p-3 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-sm leading-relaxed"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btn-copy-email" class="px-3.5 py-2 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">
+                Copy Email Body
+              </button>
+              <button id="btn-copy-subject" class="px-3.5 py-2 rounded border border-[var(--border)] bg-[var(--card)] font-medium hover:border-[var(--primary)]">
+                Copy Subject
+              </button>
+              <a id="btn-mailto" href="#" class="px-3.5 py-2 rounded border border-[var(--primary)] text-[var(--primary)] font-semibold hover:bg-[var(--card)]">
+                Open in Mail App (mailto:)
+              </a>
+              <span id="copy-status" class="text-[var(--success)] font-medium"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
   </div>
 
   <!-- Mobile Bottom Tab Bar (<1024px) -->
@@ -1477,6 +1658,7 @@
       if (!canvas) return null;
       const dpr = window.devicePixelRatio || 1;
       const w = canvas.parentElement.clientWidth - 24;
+      if (w < 80) return null;
       const h = cssHeight;
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
@@ -1515,6 +1697,29 @@
       `<div class="flex justify-between gap-3 text-[var(--error)] font-bold"><span>Unmeasured Blind Spot</span><span class="shrink-0">+${fmtCad(diff)}/mo</span></div>`;
 
       document.getElementById("ch1-gross-readout").textContent = fmtCad(b.grossReq) + " / yr";
+
+      const qMo = document.getElementById("quick-col-monthly");
+      if (qMo) qMo.textContent = fmtCad(b.monthlyTotal) + "/mo";
+      const qMbm = document.getElementById("quick-col-mbm");
+      if (qMbm) qMbm.textContent = fmtCad(b.mbmMonthly) + "/mo";
+      const qGap = document.getElementById("quick-col-gap");
+      if (qGap) qGap.textContent = (diff >= 0 ? "+" : "") + fmtCad(diff) + "/mo";
+      const qGross = document.getElementById("quick-col-gross");
+      if (qGross) qGross.textContent = fmtCad(b.grossReq);
+      const qBr = document.getElementById("quick-col-breakdown");
+      if (qBr) {
+        const quickItems = [
+          { k: "Housing & Heat", v: b.shelter },
+          { k: "Groceries", v: b.food },
+          { k: "Gas & Car / Transit", v: b.mobility },
+          { k: "Insurance", v: b.insurance },
+          { k: "Out-of-Pocket Health", v: b.healthcare },
+          { k: "Everyday Essentials", v: b.childcareOther }
+        ];
+        qBr.innerHTML = quickItems.map(it =>
+          `<div class="flex justify-between gap-3 py-1 border-b border-[var(--card-border)]"><span class="text-[var(--muted-foreground)]">${it.k}</span><span class="font-mono font-semibold text-[var(--foreground)]">${fmtCad(it.v)}</span></div>`
+        ).join("");
+      }
 
       const setup = setupCanvas("canvas-ch1", 340);
       if (!setup) return;
@@ -1735,6 +1940,8 @@
         else if (t.net < trueNetAnnual) { pctHidden += t.share; pctBelowTrue += t.share; }
       });
       document.getElementById("kpi-below-col").textContent = pctBelowTrue.toFixed(1) + "%";
+      const qBelow = document.getElementById("quick-col-below");
+      if (qBelow) qBelow.textContent = pctBelowTrue.toFixed(1) + "%";
 
       document.getElementById("ch3-summary-box").innerHTML = `
         <div class="font-semibold text-[var(--foreground)]">NL Population Reality Check</div>
@@ -2336,7 +2543,24 @@ ${sender}`;
           renderAll();
         });
       };
-      bindVal("filter-persona", "persona", false);
+      const qPersona = document.getElementById("quick-persona");
+      const fPersona = document.getElementById("filter-persona");
+      if (fPersona) {
+        fPersona.addEventListener("input", () => {
+          state.persona = fPersona.value;
+          if (qPersona && qPersona.value !== fPersona.value) qPersona.value = fPersona.value;
+          state.emailEditedManually = false;
+          renderAll();
+        });
+      }
+      if (qPersona) {
+        qPersona.addEventListener("change", () => {
+          state.persona = qPersona.value;
+          if (fPersona && fPersona.value !== qPersona.value) fPersona.value = qPersona.value;
+          state.emailEditedManually = false;
+          renderAll();
+        });
+      }
       bindVal("filter-grocery", "groceryRegime", false);
       bindVal("filter-market", "market", false);
       bindVal("filter-sector", "sectorFilter", false);
@@ -2444,21 +2668,28 @@ ${sender}`;
       }, { rootMargin: "-25% 0px -60% 0px" });
       document.querySelectorAll("section.chapter-card").forEach(sec => observer.observe(sec));
 
+      const applyThemePref = (mode) => {
+        document.documentElement.classList.remove("dark", "light");
+        document.documentElement.classList.add(mode === "light" ? "light" : "dark");
+      };
+      let savedTheme = "dark";
+      try { savedTheme = localStorage.getItem("nl_hub_theme") || "dark"; } catch (_e) {}
+      applyThemePref(savedTheme);
+
       const themeBtn = document.getElementById("btn-theme-toggle");
       if (themeBtn) {
         const updateBtnLabel = () => {
-          const isDark = document.documentElement.classList.contains("dark") ||
-            (!document.documentElement.classList.contains("light") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-          themeBtn.textContent = isDark ? "☀ Light Mode" : "🌙 Dark Mode";
+          const isDark = document.documentElement.classList.contains("dark");
+          themeBtn.textContent = isDark ? "☀ Light" : "🌙 Dark";
         };
         updateBtnLabel();
         themeBtn.addEventListener("click", () => {
-          const isCurrentlyDark = document.documentElement.classList.contains("dark") ||
-            (!document.documentElement.classList.contains("light") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-          document.documentElement.classList.remove("dark", "light");
-          document.documentElement.classList.add(isCurrentlyDark ? "light" : "dark");
+          const nextTheme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+          applyThemePref(nextTheme);
+          try { localStorage.setItem("nl_hub_theme", nextTheme); } catch (_e) {}
           updateBtnLabel();
           renderAll();
+          if (hubState.activeTab === "churchill") renderChurchillSimulator();
         });
       }
 
@@ -2595,6 +2826,8 @@ ${sender}`;
       const nomGap = mktNom - dciaNom;
       const annPerHh = ((nomGap * 1e9) / horizon) / hh;
       const moDividend = annPerHh / 12;
+      const qMouDiv = document.getElementById("quick-mou-dividend");
+      if (qMouDiv) qMouDiv.textContent = "~$" + Math.round(moDividend).toLocaleString("en-CA") + "/mo";
 
       document.getElementById("mou-sim-kpis").innerHTML = `
         <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
@@ -3247,9 +3480,43 @@ ${sender}`;
         `mailto:${encodeURIComponent(office.email)}?cc=${encodeURIComponent(office.cc)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyEl.value)}`;
     }
 
-    // Bind Hub Tab Switchers & Churchill / GCP / Governance Events
+    function setViewMode(mode, rerender = true) {
+      const m = mode === "advanced" ? "advanced" : "quick";
+      document.body.dataset.viewMode = m;
+      try { localStorage.setItem("nl_hub_view_mode", m); } catch (_e) {}
+      document.querySelectorAll(".mode-btn").forEach(b => {
+        const active = b.dataset.viewMode === m;
+        b.classList.toggle("tab-pill", active);
+        b.classList.toggle("active", active);
+      });
+      if (rerender && m === "advanced") {
+        setTimeout(() => {
+          if (hubState.activeTab === "col" && window.__renderColAll) window.__renderColAll();
+          if (hubState.activeTab === "churchill") renderChurchillAll();
+          if (hubState.activeTab === "governance") renderGovernanceAll();
+          annotateVisibleHub(hubState.activeTab);
+        }, 30);
+      }
+    }
+
+    // Bind Hub Tab Switchers, View Mode & Churchill / Governance Events
     document.querySelectorAll("[data-hub-tab]").forEach(btn => {
       btn.addEventListener("click", () => switchHubTab(btn.dataset.hubTab));
+    });
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => setViewMode(btn.dataset.viewMode, true));
+    });
+    document.querySelectorAll("[data-switch-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setViewMode(btn.dataset.switchMode, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    document.getElementById("btn-quick-mou-email")?.addEventListener("click", () => {
+      setViewMode("advanced", true);
+      setTimeout(() => {
+        document.getElementById("mou-template-type")?.closest("section")?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
     });
 
     document.getElementById("btn-gov-strict")?.addEventListener("click", () => {
@@ -3508,6 +3775,10 @@ ${sender}`;
       if (e.target.id === "acro-modal") document.getElementById("acro-modal").classList.add("hidden");
     });
     document.getElementById("acro-search-input")?.addEventListener("input", (e) => renderAcronymIndex(e.target.value));
+
+    let savedViewMode = "quick";
+    try { savedViewMode = localStorage.getItem("nl_hub_view_mode") || "quick"; } catch (_e) {}
+    setViewMode(savedViewMode, false);
 
     renderChurchillAll();
     renderGovernanceAll();
